@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Video Clock</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+    }
+
+    video {
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover; 
+      display: block;
+    }
+
+    #clock {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-55%, -50%);
+      color: white;
+      font-size: 120px;
+      font-family: Arial, sans-serif;
+      text-shadow: 0 0 10px black;
+      z-index: 999999;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <video id="video" src="video.mp4" controls></video>
+  <div id="clock"></div>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const video = document.getElementById("video");
+      const clock = document.getElementById("clock");
+
+      function updateClock() {
+        const now = new Date();
+        clock.innerText = now.toLocaleTimeString();
+      }
+
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      video.addEventListener("timeupdate", () => {
+        const t = video.currentTime;
+
+        if (t >= 27 && t <= 30) {
+          clock.style.display = "block";
+        } else {
+          clock.style.display = "none";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
+
